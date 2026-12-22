@@ -112,15 +112,17 @@ dialog label{display:block;color:var(--mist);margin:6px 0 16px}
 .proj{display:grid;grid-template-columns:1fr 1.5fr;gap:10px 48px;padding:32px 0;border-bottom:1px solid var(--rule);transition:opacity .3s}
 .proj p{max-width:62ch}.proj small{display:block;margin-top:8px;font-size:15px;color:var(--mist)}
 #experience{--deep:#fff;--panel:#f3f7fd;--ice:#0a1f3d;--mist:#4a5f80;--signal:#1c4dff;--rule:#cfdcef;--hi:#0a1f3d;background:#fff;color:var(--ice)}
+#experience .chips [aria-pressed=true]{color:#fff}
 #projects{--deep:#f3f7fd;--panel:#e8f0fc;--ice:#0a1f3d;--mist:#4a5f80;--rule:#bfd0ea;--hi:#0a1f3d;color:var(--ice)}
-.grid{width:100%;border-collapse:collapse;margin:18px 0 12px}
-.grid th,.grid td{border-bottom:1px solid var(--rule);text-align:center;padding:0}
-.grid thead th{font-size:13px;font-weight:600;color:var(--mist);padding:0 2px 8px}
-.grid tbody th{text-align:left;font-weight:500}
-.grid button{width:100%;text-align:left;padding:8px 0;font-size:15.5px;line-height:1.3}
-.grid button:hover,.grid [aria-pressed=true]{color:var(--signal)}.grid [aria-pressed=true]{font-weight:700}
-.grid td i{display:inline-block;width:12px;height:12px;background:var(--signal);vertical-align:middle}
-.grid tr:has([aria-pressed=true]){background:#e8f0ff}
+.cos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cos span{padding:9px 14px;font-weight:600;border:2px solid var(--rule);color:var(--mist);transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+#cos span.lit{background:var(--signal);border-color:var(--signal);color:#fff;box-shadow:0 0 24px rgba(28,77,255,.4);transform:translateY(-2px)}
+#msg{margin-top:12px}
+.used{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.used span{font-size:14px;padding:3px 9px;background:#eef3fc;color:var(--mist);transition:background .25s,color .25s}.used span.lit{background:var(--signal);color:#fff;font-weight:600}
+.proj.hit{box-shadow:inset 5px 0 var(--cobalt);padding-left:22px}
+.in li.can{padding:0;border:1px solid var(--signal)}.in li.can button{width:auto;padding:6px 13px;color:#fff;font:inherit}.in li.can button:hover{background:rgba(92,203,255,.25)}
+.in li.can.lit button{background:var(--signal);color:#04203a;font-weight:600}
+#where{margin-top:20px;min-height:46px;color:var(--mist)}#where strong{color:#fff}#where span{background:var(--signal);border-color:var(--signal);color:#04203a;animation:swap .4s both}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* lower half */
 .night{background:var(--deep)}.night.tight{padding-top:0}
@@ -130,8 +132,8 @@ dialog label{display:block;color:var(--mist);margin:6px 0 16px}
 .lay{position:absolute;inset:0;cursor:pointer;border:2px solid rgba(92,203,255,.55);background:repeating-linear-gradient(0deg,rgba(92,203,255,.13) 0 1px,transparent 1px 27px),repeating-linear-gradient(90deg,rgba(92,203,255,.13) 0 1px,transparent 1px 27px),rgba(13,42,92,.78);transform:translateZ(var(--z));transition:transform .55s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .3s}
 .lay:hover{border-color:#fff}.lay.up{background-color:var(--cobalt);border-color:var(--signal);box-shadow:0 0 60px rgba(92,203,255,.55)}
 .layer{border-bottom:1px solid var(--rule)}.layer:first-child{border-top:1px solid var(--rule)}
-.layer button{width:100%;text-align:left;padding:18px 0;color:var(--mist);transition:color .2s,padding .3s}
-.layer button:hover{color:#fff}.layer [aria-expanded=true]{color:var(--signal);padding-left:14px;box-shadow:inset 4px 0 var(--signal)}
+.layer h3 button{width:100%;text-align:left;padding:18px 0;color:var(--mist);transition:color .2s,padding .3s}
+.layer h3 button:hover{color:#fff}.layer [aria-expanded=true]{color:var(--signal);padding-left:14px;box-shadow:inset 4px 0 var(--signal)}
 .in{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}
 .in ul{overflow:hidden;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .layer:has([aria-expanded=true]) .in{grid-template-rows:1fr;visibility:visible;padding-bottom:22px}
@@ -226,23 +228,24 @@ footer{padding:24px var(--pad);color:var(--mist);font-size:15px}
  <h2>Experience</h2>
  <div class="work">
   <aside class="picker">
-   <h3>Where I used each skill</h3><p>Select one to highlight those roles.</p>
-   <table class="grid" id="chips"><thead><tr><th scope="col"><span class="vh">Skill</span></th><th scope="col">TCS</th><th scope="col">Capgemini</th><th scope="col">EY</th><th scope="col">HealthPlix</th></tr></thead><tbody><tr><th scope="row"><button aria-pressed="false">Power Apps</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Power Automate</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Power BI</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Agile</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Data analysis</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Stakeholder workshops</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">Azure DevOps</button></th><td><span class="vh">No</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td></tr><tr><th scope="row"><button aria-pressed="false">SharePoint</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">Jira</button></th><td><i></i><span class="vh">Yes</span></td><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">Azure Functions</button></th><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">Microsoft Graph API</button></th><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">Claude Code</button></th><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">DAX</button></th><td><span class="vh">No</span></td><td><span class="vh">No</span></td><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td></tr><tr><th scope="row"><button aria-pressed="false">Tax</button></th><td><span class="vh">No</span></td><td><span class="vh">No</span></td><td><i></i><span class="vh">Yes</span></td><td><span class="vh">No</span></td></tr></tbody></table>
+   <h3>Click a skill</h3><p>The companies where I used it light up.</p>
+   <div class="chips" id="chips"></div>
+   <div class="cos" id="cos" style="margin-top:22px"><span>TCS</span><span>Capgemini</span><span>EY</span><span>HealthPlix</span></div>
    <p id="msg" aria-live="polite"></p>
   </aside>
   <div>
    <article class="job now-job" data-n="TCS" data-s="Power Apps|Power Automate|Power BI|Agile|Data analysis|Stakeholder workshops|Jira|SharePoint|Azure Functions|Microsoft Graph API|Claude Code">
     <h3>IT Analyst, Power Platform</h3><p class="at">Tata Consultancy Services, for Prudential</p><p class="when">Noida, May 2026 to present</p>
-    <ul><li>Develop Power Apps Canvas applications for Prudential and manage their deployments.</li><li>Integrated <b>3 Microsoft services</b> (Azure Functions, Graph API and SharePoint) with the app, extending the solution beyond standard low-code capabilities.</li><li>Automated business processes with Power Automate flows.</li><li>Adopted AI-assisted engineering, using Claude Code integrated with VS Code.</li><li>Won <b>2 awards within the first 8 months</b>: an Appreciation Award and the Best Team Award.</li></ul></article>
+    <ul><li>Develop Power Apps Canvas applications for Prudential and manage their deployments.</li><li>Integrated <b>3 Microsoft services</b> (Azure Functions, Graph API and SharePoint) with the app, extending the solution beyond standard low-code capabilities.</li><li>Automated business processes with Power Automate flows.</li><li>Adopted AI-assisted engineering, using Claude Code integrated with VS Code.</li><li>Won <b>2 awards within the first 8 months</b>: an Appreciation Award and the Best Team Award.</li></ul><p class="used"><span>Power Apps</span><span>Power Automate</span><span>Power BI</span><span>Agile</span><span>Data analysis</span><span>Stakeholder workshops</span><span>Jira</span><span>SharePoint</span><span>Azure Functions</span><span>Microsoft Graph API</span><span>Claude Code</span></p></article>
    <article class="job" data-n="Capgemini" data-s="Power Apps|Power Automate|Power BI|Agile|Data analysis|Stakeholder workshops|Azure DevOps|Jira|SharePoint">
     <h3>Consultant, Power Platform and AI</h3><p class="at">Capgemini, for SMBC Bank</p><p class="when">Noida, January 2025 to April 2026</p>
-    <ul><li>Cut manual compliance tracking by <b>30%</b> and closed recurring audit gaps by owning the Loan Covenant Management product from requirements through UAT and go-live.</li><li>Reduced rework cycles by <b>40%</b> by running workshops with senior banking executives to turn regulatory rules into app features.</li><li>Achieved <b>zero missed regulatory deadlines</b> after go-live with automated document routing and SLA-triggered alerts.</li><li>Reduced external audit preparation time by <b>~60%</b> with SharePoint audit logging and version control.</li></ul></article>
+    <ul><li>Cut manual compliance tracking by <b>30%</b> and closed recurring audit gaps by owning the Loan Covenant Management product from requirements through UAT and go-live.</li><li>Reduced rework cycles by <b>40%</b> by running workshops with senior banking executives to turn regulatory rules into app features.</li><li>Achieved <b>zero missed regulatory deadlines</b> after go-live with automated document routing and SLA-triggered alerts.</li><li>Reduced external audit preparation time by <b>~60%</b> with SharePoint audit logging and version control.</li></ul><p class="used"><span>Power Apps</span><span>Power Automate</span><span>Power BI</span><span>Agile</span><span>Data analysis</span><span>Stakeholder workshops</span><span>Azure DevOps</span><span>Jira</span><span>SharePoint</span></p></article>
    <article class="job" data-n="EY" data-s="Power Apps|Power Automate|Power BI|Agile|Data analysis|Stakeholder workshops|Azure DevOps|SharePoint|DAX|Tax">
     <h3>Software Engineer and Power Platform Consultant</h3><p class="at">Ernst &amp; Young (EY)</p><p class="when">Gurgaon, January 2022 to December 2024</p>
-    <ul><li>Improved workflow speed by <b>~35% on average</b>, delivering Power Apps, Power Automate and SharePoint solutions for <b>15+ enterprise clients</b> across BFSI, manufacturing and pharma.</li><li>Moved C-suite reporting from a <b>5-day turnaround to same-day</b> with Power BI dashboards and complex DAX models.</li><li>Led Agile delivery on Azure DevOps across cross-functional teams, consistently finishing <b>~15% under budget</b>.</li></ul></article>
+    <ul><li>Improved workflow speed by <b>~35% on average</b>, delivering Power Apps, Power Automate and SharePoint solutions for <b>15+ enterprise clients</b> across BFSI, manufacturing and pharma.</li><li>Moved C-suite reporting from a <b>5-day turnaround to same-day</b> with Power BI dashboards and complex DAX models.</li><li>Led Agile delivery on Azure DevOps across cross-functional teams, consistently finishing <b>~15% under budget</b>.</li></ul><p class="used"><span>Power Apps</span><span>Power Automate</span><span>Power BI</span><span>Agile</span><span>Data analysis</span><span>Stakeholder workshops</span><span>Azure DevOps</span><span>SharePoint</span><span>DAX</span><span>Tax</span></p></article>
    <article class="job" data-n="HealthPlix" data-s="Power Apps|Power Automate|Power BI|Agile|Data analysis|Stakeholder workshops|Azure DevOps">
     <h3>Business Development Manager</h3><p class="at">HealthPlix Technologies</p><p class="when">Bangalore, January 2021 to December 2021</p>
-    <ul><li>Improved retention by <b>25%</b> within two quarters by analyzing 200+ physician engagement records and targeting churn patterns.</li><li>Achieved a <b>30% lead-to-active-user conversion rate</b> for the Hbook EMR launch through 100+ live demos.</li><li>Built 10+ Power BI dashboards for pipeline visibility.</li></ul></article>
+    <ul><li>Improved retention by <b>25%</b> within two quarters by analyzing 200+ physician engagement records and targeting churn patterns.</li><li>Achieved a <b>30% lead-to-active-user conversion rate</b> for the Hbook EMR launch through 100+ live demos.</li><li>Built 10+ Power BI dashboards for pipeline visibility.</li></ul><p class="used"><span>Power Apps</span><span>Power Automate</span><span>Power BI</span><span>Agile</span><span>Data analysis</span><span>Stakeholder workshops</span><span>Azure DevOps</span></p></article>
   </div>
  </div>
 </section>
@@ -265,6 +268,7 @@ footer{padding:24px var(--pad);color:var(--mist);font-size:15px}
    <div class="layer"><h3><button aria-expanded="true" aria-controls="l2">Power Platform</button></h3><div class="in" id="l2"><ul><li>Power Apps (Canvas and Model-Driven)</li><li>Power Automate</li><li>Power BI</li><li>Dataverse</li><li>Power Pages</li><li>Copilot Studio Plug-ins</li><li>SharePoint</li><li>Dynamics 365</li></ul></div></div>
    <div class="layer"><h3><button aria-expanded="false" aria-controls="l3">Azure and development</button></h3><div class="in" id="l3"><ul><li>Azure Functions</li><li>Microsoft Graph API</li><li>Azure DevOps</li><li>Jira</li><li>VS Code</li><li>Claude Code</li><li>Postman</li></ul></div></div>
    <div class="layer"><h3><button aria-expanded="false" aria-controls="l4">Data and analytics</button></h3><div class="in" id="l4"><ul><li>SQL</li><li>DAX</li><li>Python (Pandas, NumPy)</li><li>Looker</li><li>Advanced Excel</li><li>Data visualization</li></ul></div></div>
+   <p class="cos" id="where" aria-live="polite">Click an outlined skill to see where I used it.</p>
   </div>
  </div>
 </section>
@@ -338,14 +342,22 @@ if(!still)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect(
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.firstChild.style.width=e.target.firstChild.dataset.w+'%';io.unobserve(e.target)}}),{threshold:.6});
 $$('.track').forEach(t=>io.observe(t));
 /* skill picker */
-const items=$$('.job');let on='';
-$$('#chips button').forEach(b=>b.onclick=()=>{on=on==b.textContent?'':b.textContent;const used=[];
- $$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.textContent==on));
- items.forEach(x=>{const h=on&&x.dataset.s.split('|').includes(on);x.classList.toggle('hit',!!h);x.classList.toggle('miss',!!on&&!h);if(h)used.push(x.dataset.n)});
- $('#msg').textContent=on?`${on}: ${used.join(', ')}. Select it again to clear.`:''});
+const items=$$('[data-s]'),has=(x,k)=>x.dataset.s.split('|').includes(k),skills=[...new Set(items.flatMap(x=>x.dataset.s.split('|')))];let on='';
+$('#chips').innerHTML=skills.map(k=>`<button aria-pressed="false">${k}</button>`).join('');
+function pick(k){on=on==k?'':k;const jobsHit=[],proj=[];
+ $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==on));
+ items.forEach(x=>{const h=!!on&&has(x,on),j=x.classList.contains('job');x.classList.toggle('hit',h);x.classList.toggle('miss',j&&!!on&&!h);if(h)(j?jobsHit:proj).push(j?x.dataset.n:x.querySelector('h3').textContent)});
+ $$('.used span').forEach(e=>e.classList.toggle('lit',e.textContent==on));
+ $$('#cos span').forEach(e=>e.classList.toggle('lit',jobsHit.includes(e.textContent)));
+ $('#msg').textContent=!on?'':(jobsHit.length==4?`I used ${on} at all 4 companies.`:jobsHit.length?`I used ${on} at ${jobsHit.join(', ').replace(/, ([^,]*)$/,' and $1')}.`:`I used ${on} in my ${proj.join(' and ')} project.`)+' Click it again to clear.'}
+$$('#chips button').forEach(b=>b.onclick=()=>pick(b.textContent));
+/* same thing inside the stack */
+const alias={'Power Apps (Canvas and Model-Driven)':'Power Apps','Agile/Scrum':'Agile'};
+$$('.in li').forEach(li=>{const k=alias[li.textContent]||li.textContent;if(!skills.includes(k))return;const b=document.createElement('button');b.textContent=li.textContent;li.textContent='';li.append(b);li.classList.add('can');
+ b.onclick=()=>{const w=items.filter(x=>has(x,k)).map(x=>x.classList.contains('job')?x.dataset.n:x.querySelector('h3').textContent+' project');$$('.in li').forEach(e=>e.classList.toggle('lit',e==li));const o=$('#where');o.replaceChildren();const t=document.createElement('strong');t.textContent=k+' used in';o.append(t,...w.map(n=>{const e=document.createElement('span');e.textContent=n;return e}))}});
 /* stack and certification plates */
-const lays=$$('.lay'),lb=$$('.layer button');
-function lift(i){lb.forEach((b,k)=>b.setAttribute('aria-expanded',k==i));lays.forEach((l,k)=>{l.classList.toggle('up',k==i);l.style.setProperty('--z',((2-k)*58+(k<i?34:k>i?-34:0))+'px')})}
+const lays=$$('.lay'),lb=$$('.layer h3 button');
+function lift(i){$$('.in li').forEach(e=>e.classList.remove('lit'));$('#where').textContent='Click an outlined skill to see where I used it.';lb.forEach((b,k)=>b.setAttribute('aria-expanded',k==i));lays.forEach((l,k)=>{l.classList.toggle('up',k==i);l.style.setProperty('--z',((2-k)*58+(k<i?34:k>i?-34:0))+'px')})}
 lb.forEach((b,i)=>b.onclick=()=>lift(i));lays.forEach((l,i)=>l.onclick=()=>lift(i));lift(2);
 if(!still){$('.stackwrap').addEventListener('pointermove',e=>{const b=$('.stackwrap').getBoundingClientRect(),m=$('.cam').style;m.setProperty('--rx',((e.clientX-b.left)/b.width-.5)*22+'deg');m.setProperty('--ry',-((e.clientY-b.top)/b.height-.5)*10+'deg')});
 $$('.plates li').forEach(p=>{p.addEventListener('pointermove',e=>{const b=p.getBoundingClientRect(),u=(e.clientX-b.left)/b.width,v=(e.clientY-b.top)/b.height;p.style.cssText=`--mx:${u*100}%;--my:${v*100}%;--tx:${(u-.5)*14}deg;--ty:${(.5-v)*12}deg`});p.addEventListener('pointerleave',()=>p.style.cssText='')})}
